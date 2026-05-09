@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { historialViajes } from '../data/viajes.js';
+---
+
+<Layout title="Historial | Viaja Con Dulce">
+  <Header />
+
+  <main class="historial-main">
+    <div class="container">
+      <div class="page-header">
+        <h1>Historial de Viajes</h1>
+        <p>Revive las aventuras que hemos vivido juntos</p>
+      </div>
+
+      <div class="historial-grid">
+        {historialViajes.map((viaje) => (
+          <article class="historial-card">
+            <div class="historial-image">
+              <img src={viaje.imagen} alt={viaje.destino} loading="lazy" />
+            </div>
+            <div class="historial-content">
+              <span class="historial-fecha">{viaje.fecha}</span>
+              <h2>{viaje.destino}</h2>
+              <p>{viaje.resumen}</p>
+              <span class="historial-participantes">{viaje.participantes} participantes</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .historial-main {
+    padding: 120px 0 4rem;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f8f9fa 0%, white 100%);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-dark);
+  }
+
+  .page-header p {
+    color: #666;
+    font-size: 1.1rem;
+  }
+
+  .historial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+  }
+
+  .historial-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.06);
+    transition: all 0.3s;
+  }
+
+  .historial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+  }
+
+  .historial-image {
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .historial-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .historial-card:hover .historial-image img {
+    transform: scale(1.05);
+  }
+
+  .historial-content {
+    padding: 1.5rem;
+  }
+
+  .historial-fecha {
+    color: var(--color-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .historial-content h2 {
+    margin: 0.5rem 0;
+    font-size: 1.3rem;
+    color: var(--color-dark);
+  }
+
+  .historial-content p {
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .historial-participantes {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-primary), #ff8e8e);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .page-header h1 {
+      font-size: 2rem;
+    }
+
+    .historial-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

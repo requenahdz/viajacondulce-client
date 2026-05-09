@@ -1,0 +1,145 @@
+---
+const navItems = [
+  { name: "Inicio", href: "/" },
+  { name: "Viajes", href: "/viajes" },
+  { name: "Recomendaciones", href: "/recomendaciones" },
+  { name: "Galeria", href: "/galeria" },
+  { name: "Historial", href: "/historial" },
+];
+---
+
+<header class="header">
+  <nav class="nav container">
+    <a href="/" class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" fill="#ff6b6b"/>
+        <path d="M12 22 Q20 10 28 22" stroke="white" stroke-width="3" fill="none"/>
+        <circle cx="20" cy="24" r="4" fill="white"/>
+      </svg>
+      <span>Viaja Con Dulce</span>
+    </a>
+    <button class="menu-toggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-list">
+      {navItems.map((item) => (
+        <li><a href={item.href}>{item.name}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1rem 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-dark);
+  }
+
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+  }
+
+  .nav-list a {
+    font-weight: 500;
+    color: var(--color-dark);
+    transition: color 0.3s;
+    position: relative;
+    padding: 5px 0;
+  }
+
+  .nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width 0.3s;
+  }
+
+  .nav-list a:hover {
+    color: var(--color-primary);
+  }
+
+  .nav-list a:hover::after {
+    width: 100%;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .menu-toggle span {
+    width: 28px;
+    height: 3px;
+    background: var(--color-dark);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: flex;
+    }
+
+    .nav-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      flex-direction: column;
+      padding: 2rem;
+      gap: 1.5rem;
+      text-align: center;
+      display: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .nav-list.active {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navList = document.querySelector('.nav-list');
+
+  menuToggle?.addEventListener('click', () => {
+    navList?.classList.toggle('active');
+  });
+</script>

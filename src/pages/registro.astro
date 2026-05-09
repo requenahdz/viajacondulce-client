@@ -1,0 +1,280 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { proximosViajes } from '../data/viajes.js';
+
+const url = new URL(Astro.request.url);
+const viajeId = url.searchParams.get('viaje');
+const viaje = proximosViajes.find(v => v.id === parseInt(viajeId || '1')) || proximosViajes[0];
+---
+
+<Layout title="Registro | Viaja Con Dulce">
+  <Header />
+
+  <main class="registro-main">
+    <div class="container">
+      <a href="/viajes" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Volver a viajes
+      </a>
+
+      <div class="registro-wrapper">
+        <div class="viaje-preview">
+          <img src={viaje.imagen} alt={viaje.destino} />
+          <div class="viaje-preview-info">
+            <h2>{viaje.destino}</h2>
+            <p>{viaje.fecha} - {viaje.duracion}</p>
+            <span class="precio">{viaje.precio}</span>
+          </div>
+        </div>
+
+        <div class="registro-form-container">
+          <h1>Reserva tu lugar</h1>
+          <p>Completa el formulario para registrarte</p>
+
+          <form class="form-registro" id="formRegistro">
+            <div class="form-group">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo" />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" required placeholder="tu@email.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="55 1234 5678" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fechaNacimiento">Fecha de nacimiento</label>
+                <input type="date" id="fechaNacimiento" name="fechaNacimiento" required />
+              </div>
+              <div class="form-group">
+                <label for="pasaporte">¿Tienes pasaporte?</label>
+                <select id="pasaporte" name="pasaporte">
+                  <option value="no">No</option>
+                  <option value="si">Sí</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="emergencia">Contacto de emergencia</label>
+              <input type="text" id="emergencia" name="emergencia" placeholder="Nombre y teléfono" />
+            </div>
+
+            <div class="form-group">
+              <label for="comentarios">Comentarios o solicitudes</label>
+              <textarea id="comentarios" name="comentarios" rows="3" placeholder="Alergias, preferencias, etc."></textarea>
+            </div>
+
+            <div class="form-checkbox">
+              <input type="checkbox" id="terminos" required />
+              <label for="terminos">Acepto los términos y condiciones</label>
+            </div>
+
+            <button type="submit" class="btn-submit">Confirmar Registro</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .registro-main {
+    padding: 120px 0 4rem;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f8f9fa 0%, white 100%);
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2rem;
+    color: var(--color-primary);
+    font-weight: 500;
+    transition: transform 0.3s;
+  }
+
+  .back-link:hover {
+    transform: translateX(-5px);
+  }
+
+  .registro-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .viaje-preview {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 100px;
+  }
+
+  .viaje-preview img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .viaje-preview-info {
+    padding: 1.5rem;
+  }
+
+  .viaje-preview-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .viaje-preview-info p {
+    color: #666;
+    margin-bottom: 1rem;
+  }
+
+  .precio {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .registro-form-container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+  }
+
+  .registro-form-container h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .registro-form-container > p {
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .form-registro {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  label {
+    font-weight: 500;
+    color: var(--color-dark);
+    font-size: 0.95rem;
+  }
+
+  input, select, textarea {
+    padding: 14px 18px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(255,107,107,0.1);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .form-checkbox input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-primary);
+  }
+
+  .form-checkbox label {
+    font-weight: 400;
+    color: #666;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--color-primary), #ff8e8e);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+  }
+
+  @media (max-width: 900px) {
+    .registro-wrapper {
+      grid-template-columns: 1fr;
+    }
+
+    .viaje-preview {
+      position: static;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('formRegistro') as HTMLFormElement;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Registro exitoso. Te enviamos un correo de confirmacion.');
+    window.location.href = '/';
+  });
+</script>

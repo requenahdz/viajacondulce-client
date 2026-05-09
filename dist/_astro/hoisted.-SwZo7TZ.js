@@ -1,0 +1,1 @@
+import"./hoisted.BmX9zjHO.js";const o=document.getElementById("formRegistro");o?.addEventListener("submit",e=>{e.preventDefault(),alert("Registro exitoso. Te enviamos un correo de confirmacion."),window.location.href="/"});

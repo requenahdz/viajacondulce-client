@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Header />
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Tu próxima aventura te espera</h1>
+        <p>Descubre destinos increíbles, vive experiencias únicas y crea recuerdos inolvidables.</p>
+        <a href="/viajes" class="btn">Ver Próximos Viajes</a>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="container">
+        <h2>Bienvenido a Viaja Con Dulce</h2>
+        <p>Somos tu compañía de confianza para descubrir México y el mundo. Organizamos viajes emocionantes con atención personalizada.</p>
+        <div class="intro-cards">
+          <div class="intro-card">
+            <h3>Misión</h3>
+            <p>Crear experiencias de viaje memorables que conecten a las personas con la cultura y naturaleza de cada destino.</p>
+          </div>
+          <div class="intro-card">
+            <h3>Visión</h3>
+            <p>Ser la empresa líder en turismo aventura en México, reconocida por nuestro compromiso con la calidad y la satisfacción del cliente.</p>
+          </div>
+          <div class="intro-card">
+            <h3>Valores</h3>
+            <p>Pasión por viajar, respeto por las comunidades locales, responsabilidad ambiental y atención al detalle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255,107,107,0.85), rgba(78,205,196,0.85)),
+      url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920') center/cover no-repeat;
+    text-align: center;
+    color: white;
+  }
+
+  .hero-content {
+    max-width: 800px;
+    padding: 0 20px;
+  }
+
+  .hero h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.3);
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: white;
+    color: var(--color-primary);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  }
+
+  .intro {
+    padding: 5rem 0;
+    background: white;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .intro h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .intro > .container > p {
+    text-align: center;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .intro-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .intro-card {
+    background: linear-gradient(135deg, #f8f9fa, white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid #eee;
+    transition: all 0.3s;
+  }
+
+  .intro-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  }
+
+  .intro-card h3 {
+    color: var(--color-primary);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .intro-card p {
+    color: #555;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+    }
+  }
+</style>
